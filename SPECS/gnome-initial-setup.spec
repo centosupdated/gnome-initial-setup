@@ -1,11 +1,13 @@
 Name:           gnome-initial-setup
 Version:        0.13.1
-Release:        1%{?dist}
+Release:        4%{?dist}
 Summary:        Bootstrapping your OS
 
 License:        GPLv2+
 URL:            https://live.gnome.org/GnomeOS/Design/Whiteboards/InitialSetup
 Source0:        http://download.gnome.org/sources/%{name}/%{version}/%{name}-%{version}.tar.xz
+
+Patch0:	translations.patch
 
 %global nm_version 0.9
 %global glib_required_version 2.29.4
@@ -63,6 +65,7 @@ you through configuring it. It is integrated with gdm.
 
 %prep
 %setup -q
+%patch0 -p2 -b .translations
 
 autoreconf -i -f
 
@@ -104,6 +107,16 @@ useradd -rM -d /run/gnome-initial-setup/ -s /sbin/nologin %{name} &>/dev/null ||
 %{_datadir}/polkit-1/rules.d/20-gnome-initial-setup.rules
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.13.1-4
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 0.13.1-3
+- Mass rebuild 2013-12-27
+
+* Thu Dec 12 2013 Matthias Clasen <mclasen@redhat.com> - 0.13.1-2
+- Update translations
+- Resolves: #1030342
+
 * Wed Nov  6 2013 Jasper St. Pierre <jasper@redhat.com> - 0.13.1
 - Fix build again... sigh.
 - Resolves: rhbz#1019973
