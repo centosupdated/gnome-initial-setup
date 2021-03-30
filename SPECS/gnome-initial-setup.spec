@@ -6,7 +6,7 @@
 
 Name:           gnome-initial-setup
 Version:        3.28.0
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        Bootstrapping your OS
 
 License:        GPLv2+
@@ -20,6 +20,8 @@ Patch1:         reduce-initial-setup-redundancy.patch
 Patch2:         allow-weak-passwords.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1655150
 Patch3:         quacks-like-fedora.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1703333
+Patch4:         gnome-initial-setup-3.28.0-fix-japanese-defaults.patch
 
 BuildRequires:  krb5-devel
 BuildRequires:  desktop-file-utils
@@ -122,6 +124,9 @@ useradd -rM -d /run/gnome-initial-setup/ -s /sbin/nologin %{name} &>/dev/null ||
 %{_datadir}/gnome-initial-setup/vendor.conf
 
 %changelog
+* Mon Oct 19 2020 David King <dking@redhat.com> - 3.28.0-9
+- Fix Japanese language default (#1703333)
+
 * Mon Feb 18 2019 Ray Strode <rstrode@redhat.com> - 3.28.0-8
 - Ensure vendora logo gets used instead of foot
   Resolves: #1655150
