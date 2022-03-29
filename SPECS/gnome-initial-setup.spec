@@ -6,7 +6,7 @@
 
 Name:           gnome-initial-setup
 Version:        3.28.0
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        Bootstrapping your OS
 
 License:        GPLv2+
@@ -22,6 +22,8 @@ Patch2:         allow-weak-passwords.patch
 Patch3:         quacks-like-fedora.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1703333
 Patch4:         gnome-initial-setup-3.28.0-fix-japanese-defaults.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1838088
+Patch5:         gnome-initial-setup-3.28.0-fix-legacy-faces-missing-icon.patch
 
 BuildRequires:  krb5-devel
 BuildRequires:  desktop-file-utils
@@ -124,6 +126,9 @@ useradd -rM -d /run/gnome-initial-setup/ -s /sbin/nologin %{name} &>/dev/null ||
 %{_datadir}/gnome-initial-setup/vendor.conf
 
 %changelog
+* Tue Nov 23 2021 David King <dking@redhat.com> - 3.28.0-10
+- Fix missing icon for legacy faces (#1838088)
+
 * Mon Oct 19 2020 David King <dking@redhat.com> - 3.28.0-9
 - Fix Japanese language default (#1703333)
 
