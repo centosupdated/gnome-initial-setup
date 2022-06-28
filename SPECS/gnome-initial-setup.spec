@@ -6,7 +6,7 @@
 
 Name:           gnome-initial-setup
 Version:        3.28.0
-Release:        2%{?dist}
+Release:        2%{?dist}.1
 Summary:        Bootstrapping your OS
 
 License:        GPLv2+
@@ -16,7 +16,10 @@ Patch0:         honor-firstboot-disabled.patch
 Patch1:         0001-Disable-software-page-as-it-doesn-t-make-sense-in-RH.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1711308
 Patch2:         quacks-like-fedora.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=2097848
+Patch3:         timezones.patch
 
+BuildRequires:  git
 BuildRequires:  krb5-devel
 BuildRequires:  desktop-file-utils
 BuildRequires:  intltool
@@ -69,7 +72,7 @@ a good setup experience to welcome you to your system, and walks
 you through configuring it. It is integrated with gdm.
 
 %prep
-%autosetup -p1
+%autosetup -p1 -Sgit
 
 %build
 autoreconf -fi
@@ -111,6 +114,10 @@ useradd -rM -d /run/gnome-initial-setup/ -s /sbin/nologin %{name} &>/dev/null ||
 %{_datadir}/polkit-1/rules.d/20-gnome-initial-setup.rules
 
 %changelog
+* Tue Jun 21 2022 Michael Catanzaro <mcatanzaro@redhat.com> - 3.28.0-2.1
+- Remove timezone boundaries
+  Related: #2098257
+
 * Mon Jun 10 2019 Ray Strode <rstrode@redhat.com> - 3.28.0-2
 - Ensure vendora logo gets used instead of foot
   Resolves: #1711308
