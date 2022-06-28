@@ -7,8 +7,8 @@
 %global tarball_version %%(echo %{version} | tr '~' '.')
 
 Name:           gnome-initial-setup
-Version:        40.1
-Release:        2%{?dist}
+Version:        40.4
+Release:        1%{?dist}.1
 Summary:        Bootstrapping your OS
 
 License:        GPLv2+
@@ -16,8 +16,12 @@ URL:            https://wiki.gnome.org/Design/OS/InitialSetup
 Source0:        https://download.gnome.org/sources/%{name}/40/%{name}-%{tarball_version}.tar.xz
 Source1:        vendor.conf
 
+# https://bugzilla.redhat.com/show_bug.cgi?id=2097848
+Patch0:         timezones.patch
+
 BuildRequires:  meson
 BuildRequires:  gcc
+BuildRequires:  git
 BuildRequires:  krb5-devel
 BuildRequires:  desktop-file-utils
 BuildRequires:  libpwquality-devel
@@ -66,7 +70,7 @@ a good setup experience to welcome you to your system, and walks
 you through configuring it. It is integrated with gdm.
 
 %prep
-%autosetup -p1 -n %{name}-%{tarball_version}
+%autosetup -p1 -n %{name}-%{tarball_version} -Sgit
 
 %build
 %meson -Dparental_controls=disabled -Dvendor-conf-file=%{_datadir}/gnome-initial-setup/vendor.conf
@@ -104,6 +108,13 @@ useradd -rM -d /run/gnome-initial-setup/ -s /sbin/nologin %{name} &>/dev/null ||
 %{_datadir}/gnome-initial-setup/vendor.conf
 
 %changelog
+* Tue Jun 21 2022 Michael Catanzaro <mcatanzaro@redhat.com> - 40.4-1.1
+- Remove timezone boundaries
+  Related: #2099793
+
+* Mon Aug 16 2021 David King <amigadave@amigadave.com> - 40.4-1
+- Update to 40.4 (#1991431)
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 40.1-2
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
