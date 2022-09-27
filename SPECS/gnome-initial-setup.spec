@@ -6,7 +6,7 @@
 
 Name:           gnome-initial-setup
 Version:        3.28.0
-Release:        10%{?dist}
+Release:        11%{?dist}
 Summary:        Bootstrapping your OS
 
 License:        GPLv2+
@@ -24,7 +24,10 @@ Patch3:         quacks-like-fedora.patch
 Patch4:         gnome-initial-setup-3.28.0-fix-japanese-defaults.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1838088
 Patch5:         gnome-initial-setup-3.28.0-fix-legacy-faces-missing-icon.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=2097848
+Patch6:         timezones.patch
 
+BuildRequires:  git
 BuildRequires:  krb5-devel
 BuildRequires:  desktop-file-utils
 BuildRequires:  intltool
@@ -77,7 +80,7 @@ a good setup experience to welcome you to your system, and walks
 you through configuring it. It is integrated with gdm.
 
 %prep
-%autosetup -p1
+%autosetup -p1 -Sgit
 
 %build
 # patches touch am files
@@ -126,6 +129,10 @@ useradd -rM -d /run/gnome-initial-setup/ -s /sbin/nologin %{name} &>/dev/null ||
 %{_datadir}/gnome-initial-setup/vendor.conf
 
 %changelog
+* Tue Jun 21 2022 Michael Catanzaro <mcatanzaro@redhat.com> - 3.28.0-11
+- Remove timezone boundaries
+  Related: #2097849
+ 
 * Tue Nov 23 2021 David King <dking@redhat.com> - 3.28.0-10
 - Fix missing icon for legacy faces (#1838088)
 
