@@ -8,7 +8,7 @@
 
 Name:           gnome-initial-setup
 Version:        40.4
-Release:        1%{?dist}.1
+Release:        3%{?dist}
 Summary:        Bootstrapping your OS
 
 License:        GPLv2+
@@ -108,9 +108,11 @@ useradd -rM -d /run/gnome-initial-setup/ -s /sbin/nologin %{name} &>/dev/null ||
 %{_datadir}/gnome-initial-setup/vendor.conf
 
 %changelog
-* Tue Jun 21 2022 Michael Catanzaro <mcatanzaro@redhat.com> - 40.4-1.1
+* Tue Jun 21 2022 Michael Catanzaro <mcatanzaro@redhat.com> - 40.4-3
+- BuildRequires: git
+
+* Tue Jun 21 2022 Michael Catanzaro <mcatanzaro@redhat.com> - 40.4-2
 - Remove timezone boundaries
-  Related: #2099793
 
 * Mon Aug 16 2021 David King <amigadave@amigadave.com> - 40.4-1
 - Update to 40.4 (#1991431)
